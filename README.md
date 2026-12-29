@@ -60,6 +60,22 @@ node bin/print-calc.js --convert 2480 --from dpx --to mm --dpi 300
 
 Exit code 1 on invalid input.
 
+## Homebrew
+
+```sh
+brew install blureshot/tap/css-paged-media-print-calc
+print-calc --help
+```
+
+## Docker
+
+Public image (`node:20-alpine`, runs as a non-root user):
+
+```sh
+docker run --rm ghcr.io/blureshot/css-paged-media-print-calc --size A4 --margin "20mm 15mm" --bleed 3mm
+docker run --rm ghcr.io/blureshot/css-paged-media-print-calc --size letter --landscape --margin 0.75in --css --browser
+```
+
 ## Library
 
 ```js
