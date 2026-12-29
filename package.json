@@ -1,0 +1,11 @@
+{
+  "name": "css-paged-media-print-calc",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Print page calculator: A3/A4/A5/A6, Letter, Legal and Tabloid sizes, margins, bleed, mm / in / pt / px and device pixels at any DPI, and a ready CSS @page block for print stylesheets and HTML to PDF. Browser page and Node CLI, no dependencies.",
+  "license": "MIT",
+  "bin": { "print-calc": "bin/print-calc.js" },
+  "main": "src/print.js",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.js", "start": "node bin/print-calc.js --size A4 --margin \"20mm 15mm\" --bleed 3mm" }
+}

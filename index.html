@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CSS @page print calculator: page size, margins, bleed, mm / in / pt / px</title>
+<meta name="description" content="Page sizes (A3, A4, A5, A6, Letter, Legal, Tabloid), margins and bleed in mm, inches, points and pixels at 96 to 300 DPI, plus a ready CSS @page block for print and HTML to PDF. Runs in your browser.">
+<link rel="canonical" href="https://blureshot.github.io/css-paged-media-print-calc/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230b6bcb'/%3E%3Crect x='4' y='3' width='8' height='10' stroke='%23fff' stroke-width='1.4' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>CSS @page print calculator</h1>
+  <p class="lead">Page size, margins and bleed in mm, inches, points and pixels, and a CSS <code>@page</code> block you can paste into a print stylesheet or an HTML to PDF template. Nothing leaves your browser.</p>
+</header>
+<main class="grid">
+  <section class="card">
+    <h2>Page</h2>
+    <div class="row">
+      <label>Size<select id="size"></select></label>
+      <label>Orientation<select id="ori"><option value="portrait">Portrait</option><option value="landscape">Landscape</option></select></label>
+    </div>
+    <div class="row" id="custom" hidden>
+      <label>Width, mm<input id="cw" type="number" min="1" step="any" value="200"></label>
+      <label>Height, mm<input id="ch" type="number" min="1" step="any" value="250"></label>
+    </div>
+    <label>Margin, CSS order (top right bottom left)<input id="margin" type="text" value="20mm 15mm" spellcheck="false"></label>
+    <div class="row">
+      <label>Bleed per side<input id="bleed" type="text" value="3mm" spellcheck="false"></label>
+      <label>Raster DPI<select id="dpi"><option>96</option><option>150</option><option>200</option><option selected>300</option></select></label>
+    </div>
+    <label>CSS output for<select id="mode"><option value="engine">Print engine with bleed and marks support</option><option value="browser">Browser print to PDF (page grows by the bleed)</option></select></label>
+    <label class="check"><input id="marks" type="checkbox" checked> Crop and registration marks (engine mode)</label>
+  </section>
+  <section class="card" id="out">
+    <h2>Result</h2>
+    <dl class="kv">
+      <dt>Trim</dt><dd id="o-trim">-</dd>
+      <dt>Points</dt><dd id="o-pt">-</dd>
+      <dt>CSS px</dt><dd id="o-px">-</dd>
+      <dt>Content</dt><dd id="o-content">-</dd>
+      <dt>With bleed</dt><dd id="o-media">-</dd>
+      <dt>Raster</dt><dd id="o-raster">-</dd>
+    </dl>
+    <p class="msg" id="msg"></p>
+    <h2>@page CSS</h2>
+    <textarea id="css" readonly spellcheck="false"></textarea>
+    <p><button id="copy" type="button">Copy CSS</button> <span class="msg" id="copied"></span></p>
+  </section>
+  <section class="card wide">
+    <h2>Unit converter</h2>
+    <div class="row">
+      <label>Value<input id="cv" type="number" step="any" value="210"></label>
+      <label>From<select id="cfrom"></select></label>
+    </div>
+    <table id="conv"><thead><tr><th>Unit</th><th>Value</th></tr></thead><tbody></tbody></table>
+    <p class="msg">CSS fixes 1in = 2.54cm = 25.4mm = 72pt = 6pc = 96px. Device pixels (dpx) depend on the DPI chosen above.</p>
+  </section>
+</main>
+<footer>
+  <p>MIT licensed, source on <a href="https://github.com/blureshot/css-paged-media-print-calc">GitHub</a>. Command line version: <code>print-calc</code>. Turning HTML templates into PDFs from your app? <a href="https://pdfgeny.com/?utm_source=github&amp;utm_campaign=css-paged-media-calc" rel="noopener">PDFGeny</a> does that through an API.</p>
+</footer>
+<script src="src/print.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
